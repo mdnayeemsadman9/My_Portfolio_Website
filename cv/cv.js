@@ -135,7 +135,7 @@ async function init(){
  $("#menuToggle").onclick=()=>$("#mobileNav").classList.toggle("hidden");
  $$("#mobileNav a").forEach(a=>a.onclick=()=>$("#mobileNav").classList.add("hidden"));
  $$("#sectionNav a").forEach(a=>a.addEventListener("click",()=>{$$("#sectionNav a").forEach(x=>x.classList.remove("active"));a.classList.add("active")}));
- if(configured()&&window.supabase){const c=window.RESEARCH_CONFIG;db=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);const {data:{session}}=await db.auth.getSession();if(session)user=session.user;try{await loadContent()}catch(e){toast("Could not load saved CV: "+e.message,true)}db.auth.onAuthStateChange(async(event,session)=>{if(event==="SIGNED_IN"&&session){user=session.user;try{await loadContent()}catch(e){toast(e.message,true)}}if(event==="SIGNED_OUT"){user=null;owner=false;try{await loadContent()}catch(e){render()}}})}
+ if(configured()&&window.supabase){const c=window.RESEARCH_CONFIG;db=window.supabase.createClient(c.SUPABASE_URL,c.SUPABASE_ANON_KEY);const {data:{session}}=await db.auth.getSession();if(session)user=session.user;try{await loadContent()}catch(e){toast("Could not load saved CV: "+e.message,true)}db.auth.onAuthStateChange((event,session)=>{if(event==="SIGNED_IN"&&session){user=session.user;setTimeout(()=>loadContent().catch(e=>toast(e.message,true)),0)}if(event==="SIGNED_OUT"){user=null;owner=false;setTimeout(()=>loadContent().catch(()=>render()),0)}})}
  else{content=structuredClone(initial);owner=false;render()}
 }
 document.addEventListener("DOMContentLoaded",init);
