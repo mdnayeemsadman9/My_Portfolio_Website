@@ -17,16 +17,18 @@ Overview, Research Projects, Daily Research Log, Tasks & Deadlines, Literature &
 
 ## Supabase setup
 
-1. Create a new Supabase project under your own account.
-2. Open **SQL Editor** in the Supabase dashboard.
-3. Paste and run the complete contents of `supabase-schema.sql`.
-4. Open **Project Settings → API** (or the API Keys page).
-5. Copy the Project URL and the **anon / publishable key**. Never use or expose a `service_role` or secret key.
+1. The Supabase project has already been created: `Nayeem Research Hub` (project ref `ppgumjtergfxwmhupodq`, Singapore region).
+2. Open **SQL Editor** in that project.
+3. Open `database/setup.sql` in this repository, copy the entire file, paste it into SQL Editor, and click **Run**. This installs both the private research workspace schema and the owner-editable public CV schema.
+4. Open **Project Settings → API Keys** (or **Settings → API** in older dashboard layouts).
+5. Copy the **Project URL** and the **Publishable key** (or legacy `anon` key). Never copy or share the `service_role` or `secret` key.
 6. Edit `config.js` and replace the two placeholders:
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
 7. Commit the updated `config.js` to your GitHub Pages branch. A browser-visible anon key is expected for this static architecture; the database and storage policies are the security boundary.
-8. In **Authentication → URL Configuration**, add your deployed workspace URL to the Site URL / Redirect URLs, for example:
+8. In **Authentication → URL Configuration**, set the Site URL to your portfolio root and add both the CV and workspace URLs to Redirect URLs:
+   `https://mdnayeemsadman9.github.io/My_Portfolio_Website/`
+   `https://mdnayeemsadman9.github.io/My_Portfolio_Website/cv/`
    `https://mdnayeemsadman9.github.io/My_Portfolio_Website/workspace/`
 9. Create your account using the workspace sign-up screen. If email confirmation is enabled, confirm the message before signing in.
 10. Once your own account is working, consider disabling public sign-ups in Supabase Authentication settings. Keep password recovery enabled and retain a secure recovery email.
