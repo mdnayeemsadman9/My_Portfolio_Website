@@ -14,7 +14,7 @@ The public CV page is served from `/cv/`. It is pre-populated from the uploaded 
 - Courses and training
 - Conferences and academic activities
 - Languages and references
-- A downloadable two-page web CV PDF, recreated from the supplied CV, plus browser Print / Save as PDF
+- Browser Print / Save as PDF, plus owner-uploaded downloadable CV PDF when configured
 
 ## Owner editing
 
@@ -39,6 +39,6 @@ The allowed owner emails are hard-coded in the database policies in `cv/cv-schem
 
 - The public CV data is intended to be visible to anyone who visits the site. Review contact details before publishing.
 - Do not place Supabase service-role keys or database passwords in browser files. Only the anon/publishable key belongs in `workspace/config.js`.
-- The public page is prefilled from the uploaded CV. The repository includes a clean, two-page web PDF copy recreated from the supplied CV content. If you prefer the exact original PDF layout, sign in as owner after setup and use Upload / replace CV PDF to replace the web copy with the original file.
+- The public page is prefilled from the uploaded CV. Until a PDF is uploaded through the owner toolbar, visitors can use Print / Save as PDF. After setup, sign in as owner and use Upload / replace CV PDF to publish the original uploaded CV file.
 - Owner edits persist in Supabase, not only in the browser. Demo/local storage is not used for CV editing.
 - Keep an independent backup of the CV PDF and periodically export or back up the database.
