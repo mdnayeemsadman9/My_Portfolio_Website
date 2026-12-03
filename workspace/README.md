@@ -18,10 +18,10 @@ Overview, Research Projects, Daily Research Log, Tasks & Deadlines, Literature &
 ## Supabase setup
 
 1. The Supabase project has already been created: `Nayeem Research Hub` (project ref `ppgumjtergfxwmhupodq`, Singapore region).
-2. Open **SQL Editor** in that project.
+2. Open [SQL Editor](https://supabase.com/dashboard/project/ppgumjtergfxwmhupodq/sql/new) in that project.
 3. Open `database/setup.sql` in this repository, copy the entire file, paste it into SQL Editor, and click **Run**. This installs both the private research workspace schema and the owner-editable public CV schema.
-4. Open **Project Settings → API Keys** (or **Settings → API** in older dashboard layouts).
-5. Copy the **Project URL** and the **Publishable key** (or legacy `anon` key). Never copy or share the `service_role` or `secret` key.
+4. Open [Project Settings → API Keys](https://supabase.com/dashboard/project/ppgumjtergfxwmhupodq/settings/api-keys) (or **Settings → API** in older dashboard layouts).
+5. Copy the **Publishable key** (starts with `sb_publishable_`) or the legacy `anon` key. The Project URL is already set in `config.js`. Never copy or share the `service_role` or `secret` key.
 6. Edit `config.js` and replace the two placeholders:
    - `SUPABASE_URL`
    - `SUPABASE_ANON_KEY`
