@@ -20,9 +20,8 @@ The public CV page is served from `/cv/`. It is pre-populated from the uploaded 
 
 The page reads the same Supabase URL and anon/publishable key from `workspace/config.js`.
 
-1. Complete the Supabase project setup in `workspace/README.md` and replace the placeholders in `workspace/config.js`.
-2. In Supabase SQL Editor, run `workspace/supabase-schema.sql` if it has not already been run.
-3. Run the full `cv/cv-schema.sql` file.
+1. Complete the Supabase project setup in `workspace/README.md` and add the publishable/anon key to `workspace/config.js`.
+2. In Supabase SQL Editor, run the combined `database/setup.sql` file once. It creates both the workspace and CV schemas.
 4. Open the public CV page and select **Owner login → Create owner account** (or sign in if you already created the account in the Research Workspace).
 5. Use one of the owner email addresses permitted by the SQL policies:
    - `mdnayeemsadman@gmail.com`
