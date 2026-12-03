@@ -172,7 +172,7 @@ window.CV_INITIAL_DATA = {
       contact: "Contact details available on request."
     }
   ],
-  cvPdfUrl: "academic-cv.pdf",
+  cvPdfUrl: "",
   cvPdfPath: "",
   lastUpdatedLabel: "CV · 2026"
 };
