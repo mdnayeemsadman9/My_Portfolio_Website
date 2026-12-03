@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Academic CV and research profile of Md Nayeem Sadman, Biotechnology undergraduate at Guizhou University.">
+<meta name="theme-color" content="#13243a">
+<title>Md Nayeem Sadman | Academic CV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="cv.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../workspace/config.js"></script>
+<script src="cv-data.js"></script>
+<script src="cv.js" defer></script>
+</head>
+<body>
+<header class="site-header">
+ <a class="wordmark" href="../index.html"><span class="monogram">NS</span><span><b>MD NAYEEM SADMAN</b><small>ACADEMIC PROFILE</small></span></a>
+ <nav class="top-links"><a href="../index.html">Portfolio</a><a href="../workspace/">Research workspace</a><a href="#contact">Contact</a></nav>
+ <div class="header-actions"><button class="btn btn-quiet" id="ownerLogin">Owner login</button><a class="btn btn-dark" id="downloadCv" href="#" target="_blank" rel="noopener">Download CV <span>↗</span></a><button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button></div>
+</header>
+<div class="mobile-nav hidden" id="mobileNav"><a href="../index.html">Portfolio</a><a href="../workspace/">Research workspace</a><a href="#contact">Contact</a></div>
+<main class="layout">
+ <aside class="side-panel">
+  <div class="profile-card">
+   <div class="profile-monogram">NS</div>
+   <p class="eyebrow">BIOTECHNOLOGY · RESEARCH</p>
+   <h2 id="sideName">Md Nayeem Sadman</h2>
+   <p class="side-role" id="sideRole">Biotechnology Undergraduate</p>
+   <div class="side-meta"><span>⌖ <span id="sideLocation">Guizhou University, China</span></span><span>◈ <span id="sideNationality">Bangladeshi</span></span></div>
+   <div class="side-social" id="sideSocial"></div>
+  </div>
+  <div class="side-nav" id="sectionNav">
+   <a href="#profile" class="active">Profile</a><a href="#interests">Research interests</a><a href="#publications">Publications</a><a href="#manuscripts">Manuscripts</a><a href="#experience">Research experience</a><a href="#education">Education</a><a href="#skills">Technical skills</a><a href="#training">Courses & training</a><a href="#conferences">Academic activities</a><a href="#languages">Languages</a><a href="#references">References</a>
+  </div>
+  <div class="side-footer">CURIOUS BY NATURE. EVIDENCE-DRIVEN BY DESIGN.</div>
+ </aside>
+ <div class="main-column">
+  <section class="hero" id="profile">
+   <div class="hero-top"><span class="eyebrow">CURRICULUM VITAE · 2026</span><span class="availability"><i></i> Undergraduate researcher</span></div>
+   <div class="hero-content"><div><h1 id="heroName">Md Nayeem Sadman</h1><p class="hero-role" id="heroRole">Biotechnology Undergraduate · Guizhou University</p><p class="hero-summary" id="heroSummary"></p><div class="hero-actions"><a class="btn btn-dark" id="heroDownload" href="#" target="_blank" rel="noopener">Download academic CV <span>↗</span></a><a class="btn btn-outline" href="#publications">Explore research <span>↓</span></a></div></div><div class="hero-index"><span>01</span><small>RESEARCH<br>PROFILE</small><div class="index-line"></div><small>PLANT MOLECULAR<br>BIOLOGY</small></div></div>
+   <div class="contact-strip" id="contact"></div>
+  </section>
+  <div class="owner-bar hidden" id="ownerBar"><div><b>Owner mode is active</b><small>You can edit each section and save changes to the live CV.</small></div><div class="owner-actions"><button class="btn btn-outline" id="uploadPdf">Upload / replace CV PDF</button><input id="pdfFile" type="file" accept="application/pdf" hidden><button class="btn btn-quiet" id="ownerLogout">Sign out</button></div></div>
+  <section class="cv-section" id="research-profile"><div class="section-head"><div><span class="section-no">01 / OVERVIEW</span><h2>Research Profile</h2></div><button class="edit-section hidden" data-edit-section="profile">Edit section ↗</button></div><p class="profile-text" id="profileText"></p></section>
+  <section class="cv-section" id="interests"><div class="section-head"><div><span class="section-no">02 / FOCUS AREAS</span><h2>Research Interests</h2></div><button class="edit-section hidden" data-edit-section="researchInterests">Edit section ↗</button></div><div class="interest-grid" id="interestsList"></div></section>
+  <section class="cv-section" id="publications"><div class="section-head"><div><span class="section-no">03 / SCHOLARLY OUTPUT</span><h2>Peer-Reviewed Publications</h2></div><button class="edit-section hidden" data-edit-section="publications">Edit section ↗</button></div><div id="publicationsList"></div></section>
+  <section class="cv-section" id="manuscripts"><div class="section-head"><div><span class="section-no">04 / IN PROGRESS</span><h2>Manuscripts Submitted</h2></div><button class="edit-section hidden" data-edit-section="submittedManuscripts">Edit section ↗</button></div><div id="manuscriptsList"></div><div class="subsection-head"><h3>Ongoing Review Projects</h3><button class="edit-section hidden" data-edit-section="ongoingReviewProjects">Edit section ↗</button></div><div id="reviewProjectsList"></div></section>
+  <section class="cv-section" id="experience"><div class="section-head"><div><span class="section-no">05 / RESEARCH PRACTICE</span><h2>Research Experience</h2></div><button class="edit-section hidden" data-edit-section="experiences">Edit section ↗</button></div><div id="experienceList"></div></section>
+  <section class="cv-section" id="education"><div class="section-head"><div><span class="section-no">06 / ACADEMIC BACKGROUND</span><h2>Education</h2></div><button class="edit-section hidden" data-edit-section="education">Edit section ↗</button></div><div id="educationList"></div></section>
+  <section class="cv-section" id="skills"><div class="section-head"><div><span class="section-no">07 / METHODS & TOOLS</span><h2>Technical & Research Skills</h2></div><button class="edit-section hidden" data-edit-section="skills">Edit section ↗</button></div><div class="skills-grid" id="skillsList"></div></section>
+  <section class="cv-section" id="training"><div class="section-head"><div><span class="section-no">08 / CONTINUOUS LEARNING</span><h2>Courses & Training</h2></div><button class="edit-section hidden" data-edit-section="training">Edit section ↗</button></div><div id="trainingList"></div></section>
+  <section class="cv-section" id="conferences"><div class="section-head"><div><span class="section-no">09 / ACADEMIC COMMUNITY</span><h2>Conferences & Academic Activities</h2></div><button class="edit-section hidden" data-edit-section="conferences">Edit section ↗</button></div><div id="conferencesList"></div></section>
+  <section class="cv-section" id="languages"><div class="section-head"><div><span class="section-no">10 / COMMUNICATION</span><h2>Languages</h2></div><button class="edit-section hidden" data-edit-section="languages">Edit section ↗</button></div><div class="language-list" id="languagesList"></div></section>
+  <section class="cv-section" id="references"><div class="section-head"><div><span class="section-no">11 / ACADEMIC REFERENCES</span><h2>References</h2></div><button class="edit-section hidden" data-edit-section="references">Edit section ↗</button></div><div class="reference-grid" id="referencesList"></div></section>
+  <footer class="cv-footer"><div><b id="footerName">MD NAYEEM SADMAN</b><p>Academic profile · Plant molecular biology · Functional genomics</p></div><div class="footer-right"><span id="updatedLabel">CV · 2026</span><a href="#top" id="backTop">Back to top ↑</a></div></footer>
+ </div>
+</main>
+<div id="modalRoot"></div><div class="toast-region" id="toastRegion" aria-live="polite"></div>
+</body></html>
