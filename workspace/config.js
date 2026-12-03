@@ -1,9 +1,9 @@
 /*
- * Public browser configuration.
- * Replace the placeholders with your Supabase Project URL and anon/publishable key.
- * NEVER put a service_role key in this file.
+ * Public browser configuration for Nayeem Research Hub.
+ * The publishable/anon key is intended for browser use; RLS policies protect data.
+ * NEVER put a service_role or secret key in this file.
  */
 window.RESEARCH_CONFIG = {
-  SUPABASE_URL: "https://YOUR-PROJECT.supabase.co",
-  SUPABASE_ANON_KEY: "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+  SUPABASE_URL: "https://ppgumjtergfxwmhupodq.supabase.co",
+  SUPABASE_ANON_KEY: "PASTE_SUPABASE_PUBLISHABLE_OR_LEGACY_ANON_KEY_HERE"
 };
