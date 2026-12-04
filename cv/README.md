@@ -2,6 +2,14 @@
 
 The public CV page is served from `/cv/`. It is pre-populated from the uploaded 2026 academic CV and includes an owner-only editor.
 
+## Long-term design and editing
+
+The public CV uses a responsive, restrained 3D presentation with a real profile portrait, subtle molecular visual details, pointer-based depth on supported desktop devices, and reduced-motion support. Printing remains flat and conventional for academic applications.
+
+The owner can create, rename, reorder and remove custom CV sections, then add entries with dates, descriptions, public links and optional image URLs. The owner toolbar also supports JSON export and restore so the academic record can be backed up independently. Custom content is stored in the existing JSONB CV record; no additional table is required for custom sections.
+
+The structure is intended for long-term updates, but no static host or cloud service can be guaranteed for 30 years. Keep regular JSON and PDF backups and periodically review hosting, account recovery and database access.
+
 ## What visitors can see
 
 - Academic profile and contact details
@@ -27,7 +35,7 @@ The page reads the same Supabase URL and anon/publishable key from `workspace/co
    - `mdnayeemsadman@gmail.com`
    - `iec.sadman24@gzu.edu.cn`
 6. If email confirmation is enabled, confirm the message before signing in.
-7. Once signed in, the page displays an owner toolbar and an **Edit section** control beside each section. Each section has its own Save changes action. Changes are stored in the Supabase database and become visible to public visitors.
+7. Once signed in, the page displays an owner toolbar and an **Edit section** control beside each section. Each section has its own Save changes action. Use **Manage sections** to add, rename, reorder or remove custom sections; use **Export backup** and **Restore backup** to preserve or recover the complete CV. Changes are stored in the Supabase database and become visible to public visitors.
 8. Select **Upload / replace CV PDF** to upload the original PDF from your device. The file is placed in a public read-only bucket; only the authorized owner email can upload, replace or delete it.
 
 ## Owner email security
