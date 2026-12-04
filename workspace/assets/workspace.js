@@ -29,8 +29,57 @@ async function load(){
 function heading(k,t,d,button){return '<div class="page-heading"><div><span class="eyebrow">'+esc(k)+'</span><h1>'+esc(t)+'</h1><p>'+esc(d)+'</p></div><div class="heading-actions">'+(button||"")+'</div></div>'}
 function addBtn(k,t){return '<button class="btn btn-primary" data-add="'+k+'">＋ '+(t||"Add new")+'</button>'}
 function empty(k){return '<div class="empty-state">▧<strong>No records yet</strong><p>Start adding your '+esc(cfg[k].title.toLowerCase())+'.</p>'+addBtn(k)+'</div>'}
-function field(f,r){let [n,l,t,req,opts]=f,v=r?.[n]??"";if(n==="tags"&&Array.isArray(v))v=v.join(",");if(t==="project")return '<label class="field">'+l+'<select name="'+n+'"><option value="">General / no project</option>'+arr("projects").map(p=>'<option value="'+p.id+'" '+(v===p.id?"selected":"")+'>'+esc(p.title)+'</option>').join("")+'</select></label>';if(t==="select")return '<label class="field">'+l+'<select name="'+n+'" '+(req?"required":"")+'>'+opts.split(",").map(o=>'<option value="'+o+'" '+(v===o?"selected":"")+'>'+label(o)+'</option>').join("")+'</select></label>';if(t==="textarea")return '<label class="field full">'+l+'<textarea name="'+n+'">'+esc(v)+'</textarea></label>';if(t==="file")return '<label class="field full">'+l+'<input type="file" name="'+n+'" '+(req?"required":"")+'></label>';return '<label class="field">'+l+'<input name="'+n+'" type="'+t+'" value="'+esc(v)+'" '+(req?"required":"")+'></label>'}
-function form(k,id){let c=cfg[k],r=id?arr(k).find(x=>x.id===id):null;$("#modalRoot").innerHTML='<div class="modal-backdrop" data-close><div class="modal"><div class="modal-head"><h2>'+(id?"Edit ":"Add ")+c.title.slice(0,-1)+'</h2><button class="icon-button" data-close>×</button></div><div class="modal-body"><form id="recordForm" class="modal-form">'+c.fields.map(f=>field(f,r)).join("")+'<div class="modal-actions field full"><button type="button" class="btn btn-secondary" data-close>Cancel</button><button class="btn btn-primary">Save record</button></div></form></div></div></div>';$("#recordForm").onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target),v={},file=null;c.fields.forEach(f=>{let [n,,t]=f;if(t==="file")file=fd.get(n);else{let x=fd.get(n);if(t==="number")x=x===""?null:Number(x);if(t==="project")x=x||null;if(n==="tags")x=x?x.split(",").map(s=>s.trim()).filter(Boolean):[];v[n]=x===""?null:x}});try{if(demo){let a=arr(k);if(id)Object.assign(a.find(x=>x.id===id),v);else a.unshift({id:crypto.randomUUID(),...v,created_at:new Date().toISOString()});saveDemo()}else{v.user_id=user.id;if(file instanceof File&&file.size){let path=user.id+"/"+k+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^\w.-]/g,"_");let up=await db.storage.from("research-files").upload(path,file,{contentType:file.type});if(up.error)throw up.error;v.storage_path=path;v.original_filename=file.name;v.mime_type=file.type;v.file_size=file.size}let res=id?await db.from(c.table).update(v).eq("id",id):await db.from(c.table).insert(v);if(res.error)throw res.error}$("#modalRoot").innerHTML="";await load();render();toast("Saved successfully")}catch(e){toast(e.message||"Could not save",true)}}}
+function field(f,r){let [n,l,t,req,opts]=f,v=r?.[n]??"";if(n==="tags"&&Array.isArray(v))v=v.join(",");if(t==="project")return '<label class="field">'+l+'<select name="'+n+'"><option value="">General / no project</option>'+arr("projects").map(p=>'<option value="'+p.id+'" '+(v===p.id?"selected":"")+'>'+esc(p.title)+'</option>').join("")+'</select></label>';if(t==="select")return '<label class="field">'+l+'<select name="'+n+'" '+(req?"required":"")+'>'+opts.split(",").map(o=>'<option value="'+o+'" '+(v===o?"selected":"")+'>'+label(o)+'</option>').join("")+'</select></label>';if(t==="textarea")return '<label class="field full">'+l+'<textarea name="'+n+'">'+esc(v)+'</textarea></label>';if(t==="file")return '<label class="field full">'+l+'<input type="file" name="'+n+'" '+(req&&!r?.storage_path?"required":"")+'></label>'+(r?.storage_path?'<small class="field full">A file is already attached. Leave this empty to keep it, or choose a replacement.</small>':demo?'<small class="field full">File storage is disabled in Demo mode; connect the private cloud to upload files.</small>':"");return '<label class="field">'+l+'<input name="'+n+'" type="'+t+'" value="'+esc(v)+'" '+(req?"required":"")+'></label>'}
+function form(k,id){
+ let c=cfg[k],r=id?arr(k).find(x=>x.id===id):null;
+ $("#modalRoot").innerHTML='<div class="modal-backdrop" data-close><div class="modal"><div class="modal-head"><h2>'+(id?"Edit ":"Add ")+c.title.slice(0,-1)+'</h2><button class="icon-button" data-close aria-label="Close">×</button></div><div class="modal-body"><form id="recordForm" class="modal-form">'+c.fields.map(f=>field(f,r)).join("")+'<div class="modal-actions field full"><button type="button" class="btn btn-secondary" data-close>Cancel</button><button class="btn btn-primary">Save record</button></div></form></div></div></div>';
+ $("#recordForm").onsubmit=async e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target),v={};
+  let file=null;
+  c.fields.forEach(f=>{
+   const [n,,t]=f;
+   if(t==="file")file=fd.get(n);
+   else{
+    let x=fd.get(n);
+    if(t==="number")x=x===""?null:Number(x);
+    if(t==="project")x=x||null;
+    if(n==="tags")x=x?x.split(",").map(s=>s.trim()).filter(Boolean):[];
+    v[n]=x===""?null:x;
+   }
+  });
+  const oldPath=r?.storage_path||null;
+  let uploadedPath=null;
+  try{
+   if(demo){
+    if(file instanceof File&&file.size)throw new Error("File uploads require private cloud storage. Demo mode saves text records only.");
+    const a=arr(k);
+    if(id)Object.assign(a.find(x=>x.id===id),v);
+    else a.unshift({id:crypto.randomUUID(),...v,created_at:new Date().toISOString()});
+    saveDemo();
+   }else{
+    v.user_id=user.id;
+    if(file instanceof File&&file.size){
+     const path=user.id+"/"+k+"/"+crypto.randomUUID()+"-"+file.name.replace(/[^\w.-]/g,"_");
+     const up=await db.storage.from("research-files").upload(path,file,{contentType:file.type});
+     if(up.error)throw up.error;
+     uploadedPath=path;
+     v.storage_path=path;v.original_filename=file.name;v.mime_type=file.type;v.file_size=file.size;
+    }
+    const res=id?await db.from(c.table).update(v).eq("id",id).eq("user_id",user.id):await db.from(c.table).insert(v);
+    if(res.error)throw res.error;
+    if(oldPath&&uploadedPath&&oldPath!==uploadedPath){
+     const removed=await db.storage.from("research-files").remove([oldPath]);
+     if(removed.error)console.warn("Previous file cleanup failed:",removed.error.message);
+    }
+   }
+   $("#modalRoot").innerHTML="";await load();render();toast("Saved successfully");
+  }catch(err){
+   if(uploadedPath&&!demo)await db.storage.from("research-files").remove([uploadedPath]);
+   toast(err.message||"Could not save this record.",true);
+  }
+ };
+}
 async function del(k,id){if(!confirm("Delete this record?"))return;try{let r=arr(k).find(x=>x.id===id);if(demo){data[k]=arr(k).filter(x=>x.id!==id);saveDemo()}else{if(r?.storage_path)await db.storage.from("research-files").remove([r.storage_path]);let {error}=await db.from(cfg[k].table).delete().eq("id",id);if(error)throw error}await load();render();toast("Record deleted")}catch(e){toast(e.message,true)}}
 function card(k,r){let t=r.title||r.name||"Untitled",desc=r.summary||r.description||r.content||r.notes||r.idea||r.abstract||r.observations||"",date=r.log_date||r.due_date||r.target_date||r.experiment_date||r.issue_date||"",tags=Array.isArray(r.tags)?r.tags:[];return '<article class="content-card"><div class="card-top"><div><h3>'+esc(t)+'</h3><small style="color:#8b97a8">'+esc(pname(r.project_id))+(date?" · "+dt(date):"")+'</small></div><div class="card-actions"><button class="small-icon" data-edit="'+k+'" data-id="'+r.id+'">✎</button><button class="small-icon" data-del="'+k+'" data-id="'+r.id+'">⌫</button></div></div>'+(desc?'<p class="card-description">'+esc(desc)+'</p>':"")+'<div class="card-meta">'+(r.status?'<span class="status-pill status-'+r.status+'">'+label(r.status)+'</span>':"")+(r.priority?'<span class="tag">'+label(r.priority)+'</span>':"")+tags.map(x=>'<span class="tag">'+esc(x)+'</span>').join("")+(r.doi?'<span class="tag">DOI '+esc(r.doi)+'</span>':"")+'</div>'+(r.storage_path?'<button class="file-link" type="button" data-file="'+esc(r.storage_path)+'">Open attached file ↗</button>':"")+'</article>'}
 function collection(k){let c=cfg[k],a=arr(k).filter(r=>!query||JSON.stringify(r).toLowerCase().includes(query.toLowerCase()));if(k==="roadmap")return heading("LONG-TERM DEVELOPMENT",c.title,"Plan your research and academic journey through 2030.",addBtn(k,"Add milestone"))+'<div class="roadmap-grid">'+[2026,2027,2028,2029,2030].map(y=>'<div class="year-card"><h3>'+y+'</h3>'+a.filter(r=>+r.target_year===y).map(r=>'<div class="year-item"><div><strong>'+esc(r.title)+'</strong><small>'+label(r.status)+' · '+label(r.priority||"medium")+'</small></div><div class="card-actions"><button class="small-icon" data-edit="roadmap" data-id="'+r.id+'" aria-label="Edit milestone">✎</button><button class="small-icon" data-del="roadmap" data-id="'+r.id+'" aria-label="Delete milestone">⌫</button></div></div>').join("")+'</div>').join("")+'</div>';if(k==="gallery")return heading("VISUAL RESEARCH RECORDS",c.title,"Organize images and figures by project, date and technique.",addBtn(k,"Upload image"))+(a.length?'<div class="gallery-grid">'+a.map(r=>'<div class="gallery-card"><div class="gallery-placeholder">▧</div><div class="gallery-card-body"><strong>'+esc(r.title)+'</strong><small>'+esc(pname(r.project_id))+'</small>'+card(k,r)+'</div></div>').join("")+'</div>':empty(k));return heading("YOUR RESEARCH RECORDS",c.title,({projects:"Track questions, objectives, milestones and outputs.",logs:"Document literature, experiments, analysis and writing every day.",tasks:"Capture priorities, due dates and next actions.",library:"Organize papers, datasets, protocols, DOIs and notes.",manuscripts:"Track versions, journals, submissions and revisions.",experiments:"Record hypotheses, protocols, observations and results.",certificates:"Store training, awards and academic achievements.",ideas:"Capture research questions before they become projects.",collaborators:"Keep a private record of collaborators and research contacts."})[k],addBtn(k))+ '<div class="filter-bar"><input id="filterInput" placeholder="Search records..." value="'+esc(query)+'"></div>'+(a.length?'<div class="data-list">'+a.map(r=>card(k,r)).join("")+'</div>':empty(k))}
@@ -48,7 +97,7 @@ function customInputType(labelText){
  return "text";
 }
 function customPage(){
- const sections=arr("customSections").slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
+ const sections=arr("customSections").filter(s=>!query||JSON.stringify(s).toLowerCase().includes(query.toLowerCase())).slice().sort((a,b)=>(a.sort_order||0)-(b.sort_order||0));
  const active=sections.find(s=>s.id===activeCustomSectionId);
  if(active){
   let records=arr("customRecords").filter(r=>r.section_id===active.id);
@@ -218,6 +267,7 @@ function setAuthMode(mode){
  $("#toggleAuthMode").textContent=signup?"Back to sign in":"Create account";
 }
 async function init(){
+ setAuthMode("signin");
  const c=window.RESEARCH_CONFIG||{};
  const key=String(c.SUPABASE_ANON_KEY||"").trim();
  const url=String(c.SUPABASE_URL||"").trim();
@@ -248,7 +298,6 @@ async function init(){
  }else{
   $("#configNotice").textContent="Private account creation, sign-in, password recovery and cloud uploads are not active yet. Add the Supabase publishable key in workspace/config.js and run database/setup.sql. Demo mode is available for testing only.";
  }
- setAuthMode("signin");
  $("#authForm").onsubmit=async e=>{
   e.preventDefault();
   const email=$("#authEmail").value.trim(),password=$("#authPassword").value;
@@ -304,6 +353,7 @@ async function init(){
  $("#signOutButton").onclick=logout;
  $("#globalSearch").oninput=e=>{query=e.target.value;render()};
  $("#demoBannerDismiss").onclick=()=>$("#demoBanner").classList.add("hidden");
+ document.addEventListener("click",e=>{const close=e.target.closest("[data-close]");if(close&&(e.target===close||close.tagName==="BUTTON"))$("#modalRoot").innerHTML="";});
  if(window.lucide)lucide.createIcons();
 }
 document.addEventListener("DOMContentLoaded",init)})();
