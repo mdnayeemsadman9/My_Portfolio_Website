@@ -263,6 +263,35 @@ create table if not exists public.collaborations (
     references public.research_projects(id, user_id) on delete cascade
 );
 
+
+-- User-defined workspace sections and their flexible JSON records.
+create table if not exists public.custom_sections (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  name text not null,
+  description text,
+  fields jsonb not null default '["Date","Status","Notes"]'::jsonb
+    check (jsonb_typeof(fields) = 'array'),
+  sort_order integer not null default 0,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  unique (id, user_id)
+);
+
+create table if not exists public.custom_section_records (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid not null references auth.users(id) on delete cascade,
+  section_id uuid not null,
+  title text not null,
+  record_data jsonb not null default '{}'::jsonb
+    check (jsonb_typeof(record_data) = 'object'),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now(),
+  constraint custom_section_records_owner_fk
+    foreign key (section_id, user_id)
+    references public.custom_sections(id, user_id) on delete cascade
+);
+
 -- Apply owner-only Row Level Security to every research table.
 do $$
 declare
@@ -270,7 +299,8 @@ declare
 begin
   foreach table_name in array array[
     'research_projects','research_logs','tasks','library_items','manuscripts',
-    'experiments','gallery_items','certificates','roadmap_items','research_ideas','collaborations'
+    'experiments','gallery_items','certificates','roadmap_items','research_ideas','collaborations',
+    'custom_sections','custom_section_records'
   ]
   loop
     execute format('alter table public.%I enable row level security', table_name);
@@ -375,3 +405,5 @@ create index if not exists tasks_user_status_due_idx on public.tasks(user_id, st
 create index if not exists library_items_user_type_idx on public.library_items(user_id, item_type);
 create index if not exists manuscripts_user_status_idx on public.manuscripts(user_id, status);
 create index if not exists roadmap_items_user_year_idx on public.roadmap_items(user_id, target_year, status);
+create index if not exists custom_sections_user_order_idx on public.custom_sections(user_id, sort_order);
+create index if not exists custom_section_records_user_section_idx on public.custom_section_records(user_id, section_id, created_at desc);
