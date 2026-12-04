@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Personal Portfolio Website Clone</title>
+    <title>Md Nayeem Sadman | Biotechnology & Research Portfolio</title>
     <link rel="stylesheet" href="style1.css">
     <script src="https://kit.fontawesome.com/e904aceba5.js" crossorigin="anonymous"></script>
 </head>
@@ -253,35 +253,41 @@ Outside the laboratory and lecture hall, I am a passionate advocate for communit
             <div class="container">
                 <div class="row">
                     <div class="contact-left">
-                        <h1 class="subtittle"> Contact Me</h1>
-                        <p><i class="fa-solid fa-paper-plane"></i>mdnayeemsadman@gmail.com</p>
-                        <p><i class="fa-solid fa-phone"></i>01302151132</p>
-                        <div class="social-icons">
-                             <a href="https://facebook.com/"><i class="fa-brands fa-facebook"></i> </a>
-                             <a href=""><i class="fa-brands fa-instagram"></i> </a>
-                             <a href=""><i class="fa-brands fa-linkedin"></i> </a>
-                             <a href=""><i class="fa-brands fa-twitter-square"></i> </a>
-                             
-                            </div>
-                         <a href="My cv online.pdf" class="btn btn2">Download CV</a>
+                        <h1 class="subtittle">Contact Me</h1>
+                        <p><i class="fa-solid fa-envelope"></i><a href="mailto:mdnayeemsadman@gmail.com">mdnayeemsadman@gmail.com</a></p>
+                        <p><i class="fa-solid fa-envelope"></i><a href="mailto:iec.SADMAN24@gzu.edu.cn">iec.SADMAN24@gzu.edu.cn</a></p>
+                        <p><i class="fa-solid fa-phone"></i><a href="tel:+8613368602152">+86 133 6860 2152</a></p>
+                        <p><i class="fa-brands fa-whatsapp"></i><a href="https://wa.me/8613368602152" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a></p>
+                        <div class="social-icons" aria-label="Social profiles">
+                            <a href="https://www.linkedin.com/in/mdnayeemsadman9/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="https://x.com/mdnayeemsadman9" target="_blank" rel="noopener noreferrer" aria-label="X profile" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+                            <a href="https://www.facebook.com/share/1ACGML6t1o/" target="_blank" rel="noopener noreferrer" aria-label="Facebook profile" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://wa.me/8613368602152" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                        </div>
+                        <a href="cv/" class="btn btn2">View Academic CV</a>
                     </div>
                     <div class="contact-right">
-                     <form name="submit-to-google-sheet">
-                        <input type="text" name="Name" placeholder="Your Name" required>
-                        <input type="email" name="Email" placeholder="Your Email" required>
-                        <textarea name="Message" rows="6" placeholder="Your Message"></textarea>
-                        <button type="submit" class="btn btn2"> Submit</button>
-                     </form>
-                     <span id="msg"></span>
+                        <form id="contactForm" name="contactForm">
+                            <input type="hidden" name="_cc" value="iec.SADMAN24@gzu.edu.cn">
+                            <input type="hidden" name="_subject" value="New website enquiry — Md Nayeem Sadman">
+                            <input type="hidden" name="_template" value="table">
+                            <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+                            <input type="text" name="name" placeholder="Your Name" autocomplete="name" aria-label="Your name" required>
+                            <input type="email" name="email" placeholder="Your Email" autocomplete="email" aria-label="Your email address" required>
+                            <textarea name="message" rows="6" placeholder="Your Message" aria-label="Your message" required></textarea>
+                            <button type="submit" class="btn btn2" id="contactSubmit">Send Message</button>
+                        </form>
+                        <span id="msg" role="status" aria-live="polite"></span>
+                        <p class="contact-note">For research collaborations, academic enquiries and professional communication.</p>
                     </div>
                 </div>
-               
             </div>
             <div class="copyright">
-                <p>Copyright @ Presented With <i class="fa-solid fa-heart"></i> By Md Nayeem Sadman</p>
+                <p>Copyright © <span id="copyrightYear">2026</span> Md Nayeem Sadman · Built around curiosity and research.</p>
             </div>
         </div>
-        <script>
+
+<script>
         var tablinks= document.getElementsByClassName("tab-links");
         var tabcontents= document.getElementsByClassName("tab-contents");
 
@@ -311,21 +317,40 @@ Outside the laboratory and lecture hall, I am a passionate advocate for communit
         }
     </script>
     <script>
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbxZ_qeEF79FkJR02bjPpZgW1iNLpjRElj5GjflsevFnd08A16N6_3d-cqipk4Z47Z9_4Q/exec'
-  const form = document.forms['submit-to-google-sheet']
-   const msg= document.getElementById("msg")
-  form.addEventListener('submit', e => {
-    e.preventDefault()
-    fetch(scriptURL, { method: 'POST', body: new FormData(form)})
-      .then(response => {
-        msg.innerHTML="Message sent successfully"
-        setTimeout(function(){
-            msg.innerHTML=""
-        }, 5000)
-        form.reset()
-      })
-      .catch(error => console.error('Error!', error.message))
-  })
+  // FormSubmit routes each enquiry to the personal inbox and CCs the university inbox.
+  // First-time activation/recipient confirmation is required before email delivery begins.
+  const contactForm = document.getElementById("contactForm");
+  const contactMessage = document.getElementById("msg");
+  const contactSubmit = document.getElementById("contactSubmit");
+  if (contactForm) {
+    contactForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      contactMessage.textContent = "";
+      contactSubmit.disabled = true;
+      contactSubmit.textContent = "Sending…";
+      try {
+        const response = await fetch("https://formsubmit.co/ajax/mdnayeemsadman@gmail.com", {
+          method: "POST",
+          body: new FormData(contactForm),
+          headers: { "Accept": "application/json" }
+        });
+        const result = await response.json();
+        if (!response.ok || !(result.success === "true" || result.success === true)) {
+          throw new Error(result.message || "The message could not be submitted. Please email me directly.");
+        }
+        contactMessage.textContent = "Thank you. Your message has been submitted successfully.";
+        contactForm.reset();
+      } catch (error) {
+        contactMessage.textContent = "We could not send your message right now. Please contact me directly by email.";
+        console.error("Contact form error:", error);
+      } finally {
+        contactSubmit.disabled = false;
+        contactSubmit.textContent = "Send Message";
+      }
+    });
+  }
+  const yearLabel = document.getElementById("copyrightYear");
+  if (yearLabel) yearLabel.textContent = new Date().getFullYear();
 </script>
 <script>
   const seeMore = document.getElementById("seeMore");
