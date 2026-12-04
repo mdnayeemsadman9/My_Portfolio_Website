@@ -4,7 +4,7 @@ const initial=window.CV_INITIAL_DATA;
 const allowedEmails=["mdnayeemsadman@gmail.com","iec.sadman24@gzu.edu.cn"];
 let db=null,user=null,row=null,owner=false,authMode="signin",content=structuredClone(initial);
 const sectionDefs={
- profile:{title:"Research profile & contact",kind:"object",fields:[["name","Full name"],["role","Professional title"],["institution","Institution"],["location","Location"],["nationality","Nationality"],["phone","Phone"],["institutionalEmail","Institutional email","email"],["personalEmail","Personal email","email"],["linkedin","LinkedIn URL","url"],["portfolio","Portfolio URL","url"],["researchProfile","Research profile summary","textarea"]]},
+ profile:{title:"Research profile & contact",kind:"object",fields:[["name","Full name"],["role","Professional title"],["institution","Institution"],["location","Location"],["nationality","Nationality"],["phone","Phone"],["whatsapp","WhatsApp number"],["institutionalEmail","Institutional email","email"],["personalEmail","Personal email","email"],["linkedin","LinkedIn URL","url"],["facebook","Facebook profile URL","url"],["x","X profile URL","url"],["portfolio","Portfolio URL","url"],["researchProfile","Research profile summary","textarea"]]},
  researchInterests:{title:"Research interests",kind:"strings"},
  publications:{title:"Peer-reviewed publications",kind:"list",fields:[["title","Publication title","textarea"],["authors","Authors","textarea"],["journal","Journal"],["year","Year"],["volume","Volume / issue"],["article","Article number / pages"],["doi","DOI"],["contribution","Author contribution"],["publicationDate","Publication date"],["type","Publication type"]]},
  submittedManuscripts:{title:"Manuscripts submitted",kind:"list",fields:[["title","Manuscript title","textarea"],["journal","Submitted journal"],["status","Status"],["notes","Notes","textarea"]]},
@@ -26,11 +26,12 @@ function render(){
  $("#heroName").textContent=p.name||"";$("#heroRole").textContent=p.role||"";$("#heroSummary").textContent=p.researchProfile||"";
  $("#profileText").textContent=p.researchProfile||"";
  $("#footerName").textContent=p.name||"";$("#updatedLabel").textContent=content.lastUpdatedLabel||"Academic CV";
- $("#sideSocial").innerHTML=[p.linkedin?'<a href="'+esc(p.linkedin)+'" target="_blank" rel="noopener">LinkedIn ↗</a>':"",p.portfolio?'<a href="'+esc(p.portfolio)+'" target="_blank" rel="noopener">Portfolio ↗</a>':""].join("");
+ $("#sideSocial").innerHTML=[p.linkedin?'<a href="'+esc(p.linkedin)+'" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>':"",p.facebook?'<a href="'+esc(p.facebook)+'" target="_blank" rel="noopener noreferrer">Facebook ↗</a>':"",p.x?'<a href="'+esc(p.x)+'" target="_blank" rel="noopener noreferrer">X ↗</a>':"",p.whatsapp?'<a href="https://wa.me/'+esc(p.whatsapp.replace(/\D/g,""))+'" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>':"",p.portfolio?'<a href="'+esc(p.portfolio)+'" target="_blank" rel="noopener noreferrer">Portfolio ↗</a>':""].join("");
  $("#contact").innerHTML=[
  p.institutionalEmail?'<a href="mailto:'+esc(p.institutionalEmail)+'"><span class="contact-icon">✉</span>'+esc(p.institutionalEmail)+'</a>':"",
  p.personalEmail?'<a href="mailto:'+esc(p.personalEmail)+'"><span class="contact-icon">✉</span>'+esc(p.personalEmail)+'</a>':"",
  p.phone?'<a href="tel:'+esc(p.phone.replace(/\s/g,""))+'"><span class="contact-icon">⌕</span>'+esc(p.phone)+'</a>':"",
+ p.whatsapp?'<a href="https://wa.me/'+esc(p.whatsapp.replace(/\D/g,""))+'" target="_blank" rel="noopener noreferrer"><span class="contact-icon">◉</span>WhatsApp</a>':"",
  p.location?'<span><span class="contact-icon">⌖</span>'+esc(p.location)+'</span>':""
  ].join("");
  renderStrings("researchInterests","interestsList","interest-item");
