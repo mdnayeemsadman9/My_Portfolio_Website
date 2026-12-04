@@ -177,5 +177,6 @@ window.CV_INITIAL_DATA = {
   ],
   cvPdfUrl: "",
   cvPdfPath: "",
-  lastUpdatedLabel: "CV · 2026"
+  customSections: [],
+  lastUpdatedLabel: "Living academic CV · 2026"
 };
