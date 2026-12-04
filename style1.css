@@ -654,3 +654,55 @@ order: -1;
 #contactSubmit:disabled{opacity:.65;cursor:wait}
 #msg{display:block;min-height:24px;margin-top:12px;line-height:1.6}
 #contact .social-icons a:focus-visible,#contact .contact-left p a:focus-visible{outline:2px solid #ff004f;outline-offset:4px}
+
+
+/* Contact form delivery status and accessible field labels */
+.contact-field-label{
+  display:block;
+  margin:10px 0 -8px;
+  color:#c8c8c8;
+  font-size:14px;
+  font-weight:500;
+}
+#contact .contact-right form input:focus,
+#contact .contact-right form textarea:focus{
+  outline:2px solid rgba(255,0,79,.75);
+  outline-offset:1px;
+}
+#contactSubmit:focus-visible{
+  outline:2px solid #fff;
+  outline-offset:3px;
+}
+#msg.contact-status{
+  display:block;
+  min-height:0;
+  margin-top:14px;
+  padding:0;
+  border-radius:7px;
+  line-height:1.65;
+  font-size:14px;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+#msg.contact-status:empty{display:none}
+#msg.contact-status[data-state="success"],
+#msg.contact-status[data-state="error"],
+#msg.contact-status[data-state="info"]{
+  padding:12px 14px;
+  margin-top:14px;
+}
+#msg.contact-status[data-state="success"]{
+  color:#a8f0c6;
+  background:rgba(36,150,88,.14);
+  border:1px solid rgba(80,205,130,.3);
+}
+#msg.contact-status[data-state="error"]{
+  color:#ffb4c1;
+  background:rgba(255,0,79,.10);
+  border:1px solid rgba(255,0,79,.3);
+}
+#msg.contact-status[data-state="info"]{
+  color:#d6e3ff;
+  background:rgba(75,125,210,.12);
+  border:1px solid rgba(120,160,230,.25);
+}
