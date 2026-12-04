@@ -646,3 +646,11 @@ order: -1;
     text-align: center;
   }
 }
+
+/* Contact information and accessible enquiry form */
+.contact-left p a{color:#ababab;text-decoration:none;overflow-wrap:anywhere;transition:color .25s ease}
+.contact-left p a:hover{color:#ff004f}
+.contact-note{color:#ababab;font-size:14px;line-height:1.7;margin-top:12px}
+#contactSubmit:disabled{opacity:.65;cursor:wait}
+#msg{display:block;min-height:24px;margin-top:12px;line-height:1.6}
+#contact .social-icons a:focus-visible,#contact .contact-left p a:focus-visible{outline:2px solid #ff004f;outline-offset:4px}
