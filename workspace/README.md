@@ -21,10 +21,10 @@ Overview, Research Projects, Daily Research Log, Tasks & Deadlines, Literature &
 2. Open [SQL Editor](https://supabase.com/dashboard/project/ppgumjtergfxwmhupodq/sql/new) in that project.
 3. Open `database/setup.sql` in this repository, copy the entire file, paste it into SQL Editor, and click **Run**. This installs the private research tables, custom-section tables, secure file bucket and owner-editable public CV schema. It is safe to run again after a workspace update because the script uses idempotent table/policy setup.
 4. Open [Project Settings → API Keys](https://supabase.com/dashboard/project/ppgumjtergfxwmhupodq/settings/api-keys) (or **Settings → API** in older dashboard layouts).
-5. Copy the **Publishable key** (starts with `sb_publishable_`) or the legacy `anon` key. The Project URL is already set in `config.js`. Never copy or share the `service_role` or `secret` key.
+5. Copy the **Publishable key** (starts with `sb_publishable_`) or the legacy `anon` key. The Project URL is already set in `workspace/config.js`. Never copy or share the `service_role` or `secret` key.
 6. Edit `workspace/config.js` and replace the publishable-key placeholder. The project URL is already populated:
    - `SUPABASE_ANON_KEY` (paste the Supabase **Publishable key** beginning `sb_publishable_`, or the legacy `anon` key). Do not use a `service_role` or secret key.
-7. Commit the updated `config.js` to your GitHub Pages branch. A browser-visible anon key is expected for this static architecture; the database and storage policies are the security boundary.
+7. Commit the updated `config.js` to your GitHub Pages branch. A browser-visible publishable/anon key is expected for this static architecture; the database and storage policies are the security boundary.
 8. In **Authentication → URL Configuration**, set the Site URL to your portfolio root and add both the CV and workspace URLs to Redirect URLs:
    `https://mdnayeemsadman9.github.io/My_Portfolio_Website/`
    `https://mdnayeemsadman9.github.io/My_Portfolio_Website/cv/`
@@ -35,7 +35,7 @@ Overview, Research Projects, Daily Research Log, Tasks & Deadlines, Literature &
 
 ## Important security rules
 
-- Never place a Supabase `service_role` key, database password, or other secret in `config.js`, HTML, JavaScript, or GitHub.
+- Never place a Supabase `service_role` key, database password, or other secret in `workspace/config.js`, HTML, JavaScript, or GitHub.
 - Do not upload identifiable human-subject data, clinical records, unpublished collaborator data, or institution-restricted material unless you have permission and the relevant data-governance approval.
 - The `research-files` bucket is private. Files are opened through short-lived signed URLs after authentication.
 - Do not make the storage bucket public.
